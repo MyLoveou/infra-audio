@@ -7,7 +7,7 @@
 基础包：
 
 ```powershell
-.\install-infra.ps1 -Feature audio -Version v0.3.0
+.\install-infra.ps1 -Feature audio -Version v0.4.0
 ```
 
 或源码安装：
