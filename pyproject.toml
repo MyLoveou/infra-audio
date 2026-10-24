@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "myloveou-infra-audio"
-version = "0.2.0"
+version = "0.2.1"
 description = "Audio and video transcription CLI with ffmpeg, faster-whisper, and subtitle exports."
 requires-python = ">=3.11"
 dependencies = []
@@ -12,6 +12,8 @@ dependencies = []
 [project.optional-dependencies]
 whisper = [
     "faster-whisper>=1.0",
+    "av<16",
+    "huggingface-hub<1",
 ]
 
 [project.scripts]

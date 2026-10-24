@@ -103,7 +103,8 @@ def _load_model(
             "faster-whisper is not installed; run: pip install faster-whisper"
         ) from exc
 
-    kwargs: dict[str, Any] = {"device": device}
+    resolved_device = "cpu" if device == "auto" else device
+    kwargs: dict[str, Any] = {"device": resolved_device}
     if compute_type not in ("", "auto", "default"):
         kwargs["compute_type"] = compute_type
     if model_dir:

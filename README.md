@@ -7,14 +7,13 @@
 基础包：
 
 ```powershell
-.\install-infra.ps1 -Feature audio -Version v0.2.0
+.\install-infra.ps1 -Feature audio -Version v0.2.1
 ```
 
 或源码安装：
 
 ```bash
-pip install -e packages/infra-audio
-pip install faster-whisper
+pip install -e "packages/infra-audio[whisper]"
 ```
 
 `faster-whisper` 是可选依赖；不安装时只能使用 `doctor` 和 dry-run。
@@ -97,7 +96,7 @@ media/sub/b.mp4   → transcripts/sub/b.srt
 |---|---|
 | `--model` | Whisper 模型，默认 `small` |
 | `--language` | 语言代码，默认自动检测 |
-| `--device` | `auto` / `cpu` / `cuda` |
+| `--device` | `auto` / `cpu` / `cuda`?auto ?? CPU |
 | `--compute-type` | `auto` / `int8` / `float16` 等 |
 | `--model-dir` | 模型缓存目录 |
 | `--ffmpeg` | ffmpeg 可执行文件 |
